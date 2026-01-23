@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+body {
+    background: #050510;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* LOADER */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #050510;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: loaderOut 3s forwards;
+}
+
+#loader span {
+    font-size: 32px;
+    letter-spacing: 6px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes loaderOut {
+    0%,
+    70% {
+        opacity: 1
+    }
+    100% {
+        opacity: 0;
+        pointer-events: none
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .4
+    }
+}
+
+
+/* BACKGROUND */
+
+#bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1
+}
+
+
+/* CURSOR */
+
+#cursor {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #00b4ff;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+}
+
+
+/* HERO */
+
+.hero {
+    height: 100vh;
+    position: relative
+}
+
+.hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.35);
+}
+
+.hero-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    letter-spacing: 6px
+}
+
+.hero p {
+    font-family: 'IBM Plex Mono';
+    opacity: .8;
+    margin-top: 20px;
+}
+
+
+/* TIMELINE */
+
+.timeline {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    justify-content: center;
+}
+
+
+/* VIDEO CARD */
+
+.video {
+    width: min(90vw, 320px);
+    height: 180px;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 180, 255, .4);
+    animation: glow 3s infinite;
+    transition: .2s;
+}
+
+.video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 10px rgba(0, 180, 255, .3)
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(0, 180, 255, .8)
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(0, 180, 255, .3)
+    }
+}
+
+
+/* TAG */
+
+.tag {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgba(0, 180, 255, .15);
+    border: 1px solid #00b4ff;
+    backdrop-filter: blur(6px);
+}
+
+
+/* FULLSCREEN */
+
+.fullscreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(18px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fsIn .35s ease;
+}
+
+@keyframes fsIn {
+    from {
+        opacity: 0;
+        transform: scale(.95)
+    }
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+.fullscreen video {
+    width: 90%;
+    max-height: 90%;
+    border-radius: 18px;
+}
+
+#close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* CONTACT */
+
+.contact {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+form {
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, .06);
+    padding: 40px;
+    border-radius: 22px;
+    width: 100%;
+    max-width: 420px;
+}
+
+form input,
+textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #555;
+    margin-bottom: 20px;
+    padding: 10px;
+    color: #fff;
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #00b4ff, #7a00ff);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/* SOCIAL MEDIA */
+
+.social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.social h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    color: #00b4ff;
+}
+
+.social .icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social .icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #00b4ff;
+    backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.social .icon img {
+    width: 32px;
+    height: 32px;
+    filter: brightness(0) invert(1);
+    transition: 0.3s;
+}
+
+.social .icon:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px #00b4ff, 0 0 40px #7a00ff;
+}
+
+.insta img {
+    filter: none;
+}
+
+.fb img {
+    filter: none;
+}
+
+.wa img {
+    filter: none;
+}
+
+.li img {
+    filter: none;
+}
+
+.tg img {
+    filter: none;
+}
