@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AMR7AJ – Cinematic Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-Md4i2/k6+6pD5OqW+Q1+lcwXL5l0bG3vQd8SL7RvX0j9wPtkHhqevdz3PvdR/M+zYI3b6wbqJML5Q+V3bYyg8g==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div id="loader"><span>AMR7AJ</span></div>
+
+    <!-- BACKGROUND -->
+    <canvas id="bg"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <video autoplay muted loop playsinline>
+    <source src="videos/intro.mp4" type="video/mp4">
+  </video>
+        <div class="hero-text">
+            <h1>AMR7AJ</h1>
+            <p>Editing isn’t cutting clips.<br>It’s giving life to moments.</p>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="timeline">
+        <div class="track" id="track"></div>
+    </section>
+
+    <!-- FULLSCREEN VIDEO -->
+    <div class="fullscreen" id="fs">
+        <video id="fsVideo" controls></video>
+        <span id="close">×</span>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="contact">
+        <form>
+            <h2>Contact</h2>
+            <input placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message"></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <!-- SOCIAL MEDIA -->
+    <section class="social">
+        <h2>Follow Me</h2>
+        <div class="icons">
+            <a href="https://instagram.com/yourprofile" target="_blank" class="icon insta">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
+            </a>
+            <a href="https://facebook.com/yourprofile" target="_blank" class="icon fb">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook">
+            </a>
+            <a href="https://wa.me/1234567890" target="_blank" class="icon wa">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp">
+            </a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" class="icon li">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn">
+            </a>
+            <a href="https://t.me/yourprofile" target="_blank" class="icon tg">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram">
+            </a>
+        </div>
+    </section>
+
+
+    <script src="main.js"></script>
+</body>
+
+</html>
