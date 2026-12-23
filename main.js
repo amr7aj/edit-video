@@ -1,9 +1,11 @@
 /* CURSOR */
 const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-});
+if (cursor) {
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+}
 
 /* BACKGROUND */
 const canvas = document.getElementById('bg');
@@ -50,8 +52,7 @@ animate();
 /* ===== VIDEO DATA (عدل هون فقط) ===== */
 const videos = [
     { src: './video/2_5420474226219951299.mp4', tag: 'FILM' },
-    { src: './video/AQOG8v4_GzDsLsXUCBnrQ_PPtyWf4CTT_xPjuNU_z8dFYB6dH8xm6F8GBXReZGoAZmdwHsUw.mp4', tag: 'COMMERCIAL' },
-    { src: '/video/2_5420474226219951299.mp4', tag: 'REEL' }
+    { src: './video/AQOG8v4_GzDsLsXUCBnrQ_PPtyWf4CTT_xPjuNU_z8dFYB6dH8xm6F8GBXReZGoAZmdwHsUw.mp4', tag: 'COMMERCIAL' }
 ];
 
 const track = document.getElementById('track');
@@ -68,6 +69,11 @@ videos.forEach(v => {
 });
 
 /* FULLSCREEN + INTERACTIONS */
+function playVideo(video) {
+    const playback = video.play();
+    if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+}
+
 const fs = document.getElementById('fs');
 const fsVideo = document.getElementById('fsVideo');
 const closeBtn = document.getElementById('close');
@@ -76,7 +82,7 @@ document.querySelectorAll('.video').forEach(card => {
     const v = card.querySelector('video');
 
     card.addEventListener('mouseenter', () => {
-        if (v.readyState >= 2) v.play();
+        if (v.readyState >= 2) playVideo(v);
     });
 
     card.addEventListener('mouseleave', () => {
@@ -94,7 +100,7 @@ document.querySelectorAll('.video').forEach(card => {
     card.addEventListener('click', () => {
         fsVideo.src = v.src;
         fs.style.display = 'flex';
-        fsVideo.play();
+        playVideo(fsVideo);
     });
 });
 
@@ -110,6 +116,6 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeFS();
     if (e.key === ' ' && fs.style.display === 'flex') {
         e.preventDefault();
-        fsVideo.paused ? fsVideo.play() : fsVideo.pause();
+        fsVideo.paused ? playVideo(fsVideo) : fsVideo.pause();
     }
 });
